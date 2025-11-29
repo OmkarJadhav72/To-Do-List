@@ -1,0 +1,76 @@
+﻿@model List<To_Do_List.Models.List>
+
+@{
+    ViewData["Title"] = "Task List";
+}
+
+<h1 class="mb-4">Tasks</h1>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Priority</th>
+            <th>Task</th>
+            <th>In Progress</th>
+            <th>Completed</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.date.ToShortDateString()</td>
+                    <td>
+                        @if (item.Priority == "High")
+                        {
+                            <span class="badge bg-danger">High</span>
+                        }
+                        else if (item.Priority == "Medium")
+                        {
+                            <span class="badge bg-warning text-dark">Medium</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Low</span>
+                        }
+                    </td>
+                    <td>@item.task</td>
+                    <td>
+                        @if (item.Inprogress)
+                        {
+                            <span class="badge bg-info">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Completed)
+                        {
+                            <span class="badge bg-success">Done</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Pending</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@Model.IndexOf(item)" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@Model.IndexOf(item)" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">No tasks available</td>
+            </tr>
+        }
+    </tbody>
+</table>
